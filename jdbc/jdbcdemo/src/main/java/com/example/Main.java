@@ -1,30 +1,17 @@
 package com.example;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello world!");
+        StudentRepository repo = new StudentRepository();
 
-        String url = "";
-        String username = "root";
-        String password = "root";
+        Student newStudent = new Student("Rohit", "rohit@gmail.com", 27);
+        repo.createStudent(newStudent);
 
-        try{
+        repo.getStudentById(8L);
 
-            Connection connection = DriverManager.getConnection(url,username,password);
+        Student updatedStudent = new Student("Rohit Negi", "rohit@gmail.com", 26);
+        repo.updateStudent(8L, updatedStudent);
 
-            System.out.println("Database connected successfully");
-
-            connection.close();
-
-        }catch(SQLException e){
-
-            System.out.println("Database connection failed");
-            e.printStackTrace();
-
-        }
+        repo.deleteStudent(8L);
     }
 }
