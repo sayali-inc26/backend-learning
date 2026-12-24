@@ -10,3 +10,9 @@ CREATE TABLE users (
     salary DECIMAL(10, 2),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+UPDATE users SET salary=salary+10000 WHERE salary<60000;
+
+SELECT * FROM users;
+
+DELETE FROM users WHERE salary<70000;
